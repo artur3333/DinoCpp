@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <title>Shadow Jumper</title>
+  <style>
+    body {
+      background-color: #d0d0d0;
+      margin: 0;
+    }
+
+    header {
+      background-color: #565656;
+      padding: 16px 40px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      color: #131212;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+    }
+
+    .top-section {
+      display: flex;
+      gap: 16px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .screenshot {
+      flex: 1.5;
+    }
+
+    .screenshot img#main-img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      background-color: #d0d0d0;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 6px;
+    }
+
+    .thumbnails img {
+      width: 110px;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .game-info {
+      flex: 1;
+      background-color: #e8e8e8;
+      padding: 16px;
+    }
+
+    .game-info h2 {
+      margin: 0 0 10px 0;
+      color: #212121;
+    }
+
+    .game-info p {
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .game-info .info {
+      color: #444444;
+      margin-bottom: 20px;
+    }
+
+    .game-info .info span {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .button-play {
+      display: inline-block;
+      background-color: #535353;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px;
+      font-family: Georgia, serif;
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .button-play:hover {
+      background-color: #333333;
+    }
+
+    .button-altri {
+      display: inline-block;
+      background-color: #707070;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px;
+      font-family: Georgia, serif;
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+      margin-top: 10px;
+    }
+
+    .button-altri:hover {
+      background-color: #4a4a4a;
+    }
+
+    .description {
+      margin-top: 36px;
+      border-top: 1px solid #3d4450;
+      padding-top: 16px;
+    }
+
+    .description h3 {
+      font-size: 24px;
+      color: #212121;
+      margin-bottom: 2px;
+    }
+
+    .description p {
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .description li {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #555555;
+    }
+
+    .description ul {
+      padding-left: 20px;
+    }
+
+    .description ul li {
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Shadow Jumper</h1>
+  </header>
+
+  <div class="container">
+
+    <div class="top-section">
+      <div class="screenshot">
+        <img id="main-img" src="./1.png" alt="1">
+        <div class="thumbnails">
+          <img src="./1.png" alt="1" class="active" onclick="changeImage(this)">
+          <img src="./2.png" alt="2" onclick="changeImage(this)">
+          <img src="./3.png" alt="3" onclick="changeImage(this)">
+        </div>
+      </div>
+
+      <div class="game-info">
+        <h2>Shadow Jumper</h2>
+        <p>Un remake del classico gioco del dinosauro di Google Chrome (quando manca la connessione), ricreato in C++ con grafica ASCII. Schiva gli ostacoli e sopravvivi il più a lungo possibile.</p>
+        <div class="info">
+          <span><strong>Genere:</strong> Runner</span>
+          <span><strong>Linguaggio:</strong> C++</span>
+          <span><strong>Anno:</strong> 2026</span>
+        </div>
+        <a href="./dino.exe" class="button-play">Gioca ora</a>
+        <a href="./giochi.html" class="button-altri">Vedi altri giochi</a>
+      </div>
+    </div>
+
+    <div class="description">
+      <h3>Struttura tecnica del gioco</h3>
+
+      <p>Il gioco è sviluppato in C++ e funziona da terminale, visualizzando il dinosauro e gli ostacoli tramite caratteri ASCII. Il posizionamento avviene tramite <code>gotoxy()</code>, che sposta il cursore a coordinate precise usando le API Windows. Di seguito viene spiegata la struttura del codice e le scelte tecniche adottate.</p>
+
+      <h3>Ciclo del gioco</h3>
+      <ul>
+        <li><strong>while (!gameOver)</strong> -> il ciclo principale gira continuamente. Ad ogni iterazione legge l'input con <code>_kbhit()</code> e <code>_getch()</code>, aggiorna la fisica, sposta gli ostacoli, controlla le collisioni e ridisegna la scena. Alla fine chiama <code>Sleep(10)</code> per limitare la velocità del gioco.</li>
+        <li><strong>Input</strong> -> premendo Spazio o freccia su, se il dino non è già in aria, viene impostato <code>isJumping = true</code> e <code>velocityY = -2.5</code>.</li>
+      </ul>
+
+      <h3>Fisica del salto</h3>
+      <ul>
+        <li>Ogni ciclo, se <code>isJumping</code> è attivo, la riga del dino viene aggiornata sommando <code>velocityY</code>.</li>
+        <li><code>velocityY</code> viene incrementata di <code>+0.5</code> ogni ciclo, simulando la gravità: il dino sale, rallenta, poi scende.</li>
+        <li>Quando la riga torna al suolo (<code>GROUND_ROW - 1</code>), il salto termina e <code>velocityY</code> viene azzerata.</li>
+      </ul>
+
+      <h3>Ostacoli</h3>
+      <ul>
+        <li>Gli ostacoli sono un array di <code>MAX_OST</code> struct <code>Ostacolo</code>, ognuna con <code>x</code> (per la posizione), <code>attivo</code> (se attivo o meno) e <code>scored</code> (se è stato superato dal dino).</li>
+        <li>Un contatore <code>spawnTimer</code> si incrementa ogni ciclo. Quando supera <code>spawnSoglia</code>, viene attivato il primo "spazio" libero dell'array e il timer viene azzerato. La soglia parte da 25 e scende fino a 12, aumentando progressivamente la difficoltà.</li>
+        <li>Un ciclo <code>for</code> scorre l'array: sposta ogni cactus attivo di 2 colonne a sinistra, assegna +10 punti se ha superato il dino senza colpirlo, e lo disattiva se è uscito dallo schermo.</li>
+      </ul>
+
+      <h3>Collisioni, punteggio e tempo</h3>
+      <ul>
+        <li>La collisione viene rilevata confrontando la colonna del cactus con quella del dino e controllando che il dino si trovi nelle due righe occupate dal cactus.</li>
+        <li>Il punteggio è un intero incrementato di 10 ogni volta che un ostacolo viene superato. Il tempo è calcolato con <code>time()</code> confrontando l'istante di avvio con quello corrente.</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+  <script>
+    function changeImage(thumbnail) {
+      document.getElementById('main-img').src = thumbnail.src;
+      document.querySelectorAll('.thumbnails img').forEach(img => img.classList.remove('active'));
+      thumbnail.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
